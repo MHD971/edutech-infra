@@ -1,0 +1,15 @@
+$TTL 86400
+@         IN SOA ns1.edutech.local. admin.edutech.local. ( 2026112401 3600 900 604800 86400 )
+@         IN NS    ns1.edutech.local.
+ns1       IN A     172.16.20.10
+gw        IN A     172.16.20.1
+gw-dmz    IN A     172.16.10.1
+srv-infra IN A     172.16.20.10
+srv-dmz   IN A     172.16.10.10
+client    IN A     172.16.20.100
+www       IN A     172.16.10.10
+ldap      IN CNAME srv-infra
+files     IN CNAME srv-infra
+print     IN CNAME srv-infra
+portal    IN CNAME www
+grafana   IN CNAME www

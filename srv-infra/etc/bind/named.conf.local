@@ -1,0 +1,3 @@
+zone "edutech.local"          { type master; file "/etc/bind/db.edutech.local"; };
+zone "20.16.172.in-addr.arpa" { type master; file "/etc/bind/db.172.16.20"; };
+zone "10.16.172.in-addr.arpa" { type master; file "/etc/bind/db.172.16.10"; };
