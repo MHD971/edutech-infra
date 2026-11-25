@@ -1,0 +1,82 @@
+# ---- Organizational units (folders) ----
+dn: ou=people,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: groups
+
+dn: ou=tech,ou=people,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: tech
+
+dn: ou=enseignants,ou=people,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: enseignants
+
+dn: ou=etudiants,ou=people,dc=edutech,dc=local
+objectClass: organizationalUnit
+ou: etudiants
+
+# ---- Groups ----
+dn: cn=tech,ou=groups,dc=edutech,dc=local
+objectClass: posixGroup
+cn: tech
+gidNumber: 10001
+memberUid: alice
+
+dn: cn=enseignants,ou=groups,dc=edutech,dc=local
+objectClass: posixGroup
+cn: enseignants
+gidNumber: 10002
+memberUid: bob
+
+dn: cn=etudiants,ou=groups,dc=edutech,dc=local
+objectClass: posixGroup
+cn: etudiants
+gidNumber: 10003
+memberUid: carla
+
+# ---- Users ----
+dn: uid=alice,ou=tech,ou=people,dc=edutech,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: alice
+cn: Alice Tremblay
+givenName: Alice
+sn: Tremblay
+mail: alice@edutech.local
+uidNumber: 2001
+gidNumber: 10001
+homeDirectory: /home/alice
+loginShell: /bin/bash
+
+dn: uid=bob,ou=enseignants,ou=people,dc=edutech,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: bob
+cn: Bob Gagnon
+givenName: Bob
+sn: Gagnon
+mail: bob@edutech.local
+uidNumber: 2002
+gidNumber: 10002
+homeDirectory: /home/bob
+loginShell: /bin/bash
+
+dn: uid=carla,ou=etudiants,ou=people,dc=edutech,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: carla
+cn: Carla Roy
+givenName: Carla
+sn: Roy
+mail: carla@edutech.local
+uidNumber: 2003
+gidNumber: 10003
+homeDirectory: /home/carla
+loginShell: /bin/bash
