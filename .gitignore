@@ -1,0 +1,6 @@
+﻿# Secrets never go into Git
+*.key
+*.pem
+id_*
+!*.pub
+*.tgz
