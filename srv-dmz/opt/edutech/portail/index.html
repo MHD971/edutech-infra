@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>EduTech Campus</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:40px auto}li{margin:6px 0}</style></head>
+<body>
+  <h1>EduTech Campus - Portail educatif</h1>
+  <p>Liste des cours (chargee depuis l'API, elle-meme reliee a la base PostgreSQL) :</p>
+  <ul id="cours"><li>Chargement...</li></ul>
+  <script>
+    fetch('/api/cours').then(r => r.json()).then(data => {
+      document.getElementById('cours').innerHTML =
+        data.map(c => `<li><b>${c.code}</b> - ${c.titre} (${c.enseignant})</li>`).join('');
+    }).catch(() => { document.getElementById('cours').innerHTML = '<li>API indisponible</li>'; });
+  </script>
+</body>
+</html>
