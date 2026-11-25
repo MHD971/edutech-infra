@@ -1,0 +1,18 @@
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: true
+      dhcp4-overrides:
+        use-routes: false
+        use-dns: false
+    enp0s8:
+      addresses: [192.168.56.12/24]
+    enp0s9:
+      addresses: [172.16.20.10/24]
+      routes:
+        - to: default
+          via: 172.16.20.1
+      nameservers:
+        addresses: [172.16.20.10]
+        search: [edutech.local]
