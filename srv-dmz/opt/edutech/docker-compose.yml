@@ -1,0 +1,64 @@
+name: edutech
+
+services:
+  nginx:
+    image: nginx:stable-alpine
+    container_name: edutech-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - nginx-logs:/var/log/nginx
+    networks: [frontend]
+    depends_on: [portail, api]
+    restart: unless-stopped
+
+  portail:
+    image: nginx:stable-alpine
+    container_name: edutech-portail
+    volumes:
+      - ./portail:/usr/share/nginx/html:ro
+    networks: [frontend]
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    image: edutech/api:1.0
+    container_name: edutech-api
+    env_file: .env
+    networks: [frontend, backend]
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.5
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    container_name: edutech-db
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+    restart: unless-stopped
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true      # no internet access, isolated
+
+volumes:
+  pgdata:
+  nginx-logs:
