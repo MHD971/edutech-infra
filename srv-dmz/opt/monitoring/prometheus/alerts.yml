@@ -1,0 +1,30 @@
+groups:
+  - name: edutech-alertes
+    rules:
+      - alert: ServeurInjoignable
+        expr: up{job="node"} == 0
+        for: 1m
+        labels: { severity: critique }
+        annotations:
+          summary: "Serveur {{ $labels.host }} injoignable"
+
+      - alert: MemoireSaturee
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 0.90
+        for: 2m
+        labels: { severity: critique }
+        annotations:
+          summary: "RAM a plus de 90% sur {{ $labels.host }}"
+
+      - alert: EspaceDisqueFaible
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.10
+        for: 5m
+        labels: { severity: critique }
+        annotations:
+          summary: "Moins de 10% d'espace disque libre sur {{ $labels.host }}"
+
+      - alert: ConteneurArrete
+        expr: engine_daemon_container_states_containers{state="running"} < 6
+        for: 30s
+        labels: { severity: critique }
+        annotations:
+          summary: "Un conteneur est arrete sur srv-dmz ({{ $value }} en marche sur 6)"
