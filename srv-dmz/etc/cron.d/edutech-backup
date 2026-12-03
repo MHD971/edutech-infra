@@ -1,0 +1,4 @@
+# EduTech - sauvegarde chiffree quotidienne
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+30 2 * * * root /usr/local/sbin/edutech-backup.sh >/dev/null 2>&1
